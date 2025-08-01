@@ -1,0 +1,81 @@
+{
+  "dev": {
+    "mongodb": {
+      "url": "mongodb+srv://username:password@hostname",
+      "options": {
+        "dbName": "database"
+      }
+    },
+    "session": {
+      "secret": "your session secret"
+    },
+    "s3": {
+      "SECRET": "AWS SECRET",
+      "ID": "AWS ID",
+      "BUCKET_NAME": "BUCKET NAME"
+    },
+    "equationClassify": {
+      "url": "Equation classify service API link"
+    },
+    "formulaocrapi": {
+      "url": "Api service link",
+      "app_id": "Your app id",
+      "app_key": "Your app key"
+    },
+    "cookieNameTermsAccepted": "acceptcookie"
+  },
+  "test": {
+    "mongodb": {
+      "url": "mongodb+srv://username:password@hostname",
+      "options": {
+        "dbName": "database"
+      }
+    },
+    "session": {
+      "secret": "your session secret"
+    },
+    "equationClassify": {
+      "url": "Equation classify service API link"
+    },
+    "s3": {
+      "SECRET": "AWS SECRET",
+      "ID": "AWS ID",
+      "BUCKET_NAME": "BUCKET NAME"
+    },
+    "formulaocrapi": {
+      "url": "https://api.mathpix.com/v3/latex",
+      "app_id": "Your app id",
+      "app_key": "Your app key"
+    },
+    "cookieNameTermsAccepted": "acceptcookie",
+    "playground": false
+  },
+  "prod": {
+    "mongodb": {
+      "url": "mongodb+srv://username:password@hostname",
+      "options": {
+        "dbName": "database"
+      }
+    },
+    "session": {
+      "secret": "your session secret"
+    },
+    "s3": {
+      "SECRET": "AWS SECRET",
+      "ID": "AWS ID",
+      "BUCKET_NAME": "BUCKET NAME"
+    },
+    "equationClassify": {
+      "url": "Equation classify service API link"
+    },
+    "formulaocrapi": {
+      "url": "https://api.mathpix.com/v3/latex",
+      "app_id": "Your app id",
+      "app_key": "Your app key"
+    },
+    "cookieNameTermsAccepted": "acceptcookie",
+    "cors": ["http://localhost:8000", "http://localhost:8000"],
+    "port": 8000,
+    "playground": false
+  }
+}

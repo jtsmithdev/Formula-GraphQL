@@ -1,0 +1,365 @@
+type Query {
+  helloWorld: String!
+  user(_id: String!): User
+  users: [User]
+  role(_id: String!): Role
+  roles: [Role]
+  me: User
+  findInputType(param: InputTypeQueryInput): InputTypeQueryResponse
+  findContent(param: ContentQueryInput): ContentQueryResponse
+  queryContentPerformance(param: ContentPerformanceQueryInput): ContentPerformanceQueryResponse
+  findRegion(param: RegionQueryInput): RegionQueryResponse
+  findContentFromImg(param: UnifiedQueryInput): UnifiedQueryResponse
+}
+
+type Mutation {
+  loginUser(user: UserInput!): User
+  createUser(user: UserInput!): User
+  updateUser(user: UserUpdateInput!): UserResponse
+  deleteUser(_id: String!): Boolean
+  createRole(role: RoleInput!): Role
+  updateRole(role: RoleUpdateInput!): Role
+  deleteRole(_id: String!): Boolean
+  setTermsAccepted(term: TermInput): TermResponse
+  uploadImgToS3(file: Upload!): UploadResponse
+  classifyEquation(equation: EquationInput): EquationResponse
+  convertImgToLatex(img: FormulaOcrInput): FormulaOcrResult
+  createContent(content: ContentInput): ContentResponse
+  updateContent(content: ContentUpdateInput): ContentResponse
+  createInputType(inputType: CreateInputType): InputTypeResponse
+  recordDecisionOnContent(decision: ContentDecisionInput): ContentDecisionInputResponse
+  createRegion(region: RegionInput): RegionResponse
+  updateRegion(region: RegionUpdateInput): RegionResponse
+}
+
+type User {
+  _id: ID
+  name: String
+  username: String
+  roleId: String
+  role: Role
+}
+
+type UserResponse {
+  data: User
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+input UserInput {
+  name: String
+  username: String
+  password: String
+  roleId: String
+}
+
+input UserUpdateInput {
+  _id: ID!
+  name: String
+  username: String
+  password: String
+  roleId: String
+}
+
+type Role {
+  _id: ID!
+  name: String
+}
+
+input RoleInput {
+  name: String
+}
+
+input RoleUpdateInput {
+  _id: ID!
+  name: String
+}
+
+type Term {
+  accept: Boolean!
+}
+
+input TermInput {
+  accept: Boolean!
+}
+
+type TermResponse {
+  data: Term
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+scalar Upload
+
+type ImageUpload {
+  location: String
+}
+
+type UploadResponse {
+  data: ImageUpload
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type FormulaOcr {
+  _id: ID
+  location: String
+  latex: String
+}
+
+type FormulaOcrResult {
+  data: FormulaOcr
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+input FormulaOcrInput {
+  location: String
+}
+
+type Equation {
+  latex: String
+  type: String
+}
+
+input EquationInput {
+  latex: String!
+}
+
+type EquationResponse {
+  data: Equation
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type Content {
+  _id: ID
+  inputTypeId: String
+  regionId: String
+  name: String
+  language: String
+  summary: String
+  content: String
+  relatedContents: [String]
+  archived: Boolean
+  archivedCode: String
+  archivedMessage: String
+  archivedInternalMessage: String
+}
+
+input ContentInput {
+  inputTypeId: String
+  regionId: String
+  name: String
+  language: String
+  summary: String
+  content: String
+  relatedContents: [ID]
+  archived: Boolean
+  archivedCode: String
+  archivedMessage: String
+  archivedInternalMessage: String
+}
+
+input ContentUpdateInput {
+  _id: ID!
+  inputTypeId: String
+  regionId: String
+  name: String
+  language: String
+  summary: String
+  content: String
+  relatedContents: [ID]
+  archived: Boolean
+  archivedCode: String
+  archivedMessage: String
+  archivedInternalMessage: String
+}
+
+type ContentResponse {
+  data: Content
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type InputType {
+  _id: ID
+  name: String
+}
+
+input InputTypeQueryInput {
+  _id: String
+  name: String
+}
+
+type InputTypeQueryResponse {
+  data: [InputType]
+  status: String!
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+input CreateInputType {
+  name: String!
+}
+
+type InputTypeResponse {
+  data: InputType
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type ContentDecision {
+  _id: ID!
+  contentId: String!
+  decision: String!
+  levelId: String!
+  regionId: String
+  formulaocr: String!
+  language: String!
+}
+
+input ContentDecisionInput {
+  contentId: String!
+  decision: String!
+  levelId: String!
+  regionId: String
+  formulaocr: String!
+  language: String!
+}
+
+type ContentDecisionInputResponse {
+  data: ContentDecision
+  status: String!
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type ContentQuery {
+  _id: ID
+  inputTypeId: String
+  name: String
+  language: String
+  summary: String
+  content: String
+  relatedContents: [ContentQuery]
+}
+
+input ContentQueryInput {
+  _id: String
+  inputTypeId: String
+  regionId: String
+  language: String
+  name: String
+}
+
+type ContentQueryResponse {
+  data: [ContentQuery]
+  status: String!
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type ContentPerformanceQuery {
+  content: Content
+  ratio: Float
+  countOfYes: Int
+  countOfNo: Int
+}
+
+input ContentPerformanceQueryInput {
+  ratioLow: Float
+  ratioHigh: Float
+  limit: Int
+  contents: [String]
+}
+
+type ContentPerformanceQueryResponse {
+  data: [ContentPerformanceQuery]
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+type Region {
+  _id: ID
+  name: String
+  city: String
+  county: String
+  state: String
+  country: String
+  archived: Boolean
+}
+
+input RegionInput {
+  name: String
+  city: String
+  county: String
+  state: String
+  country: String
+  archived: Boolean
+}
+
+input RegionUpdateInput {
+  _id: ID!
+  name: String
+  city: String
+  county: String
+  state: String
+  country: String
+  archived: Boolean
+}
+
+type RegionResponse {
+  data: Region
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+input RegionQueryInput {
+  _id: String
+  name: String
+  country: String
+}
+
+type RegionQueryResponse {
+  data: [Region]
+  status: String
+  message: String
+  errorCode: String
+  errorData: [String]
+}
+
+input UnifiedQueryInput {
+  img: Upload!
+  regionId: String
+  language: String
+}
+
+type UnifiedQueryResponse {
+  data: [ContentQuery]
+  status: String!
+  message: String
+  errorCode: String
+  errorData: [String]
+}
